@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qxgXJkLtP8U2+L20LViby49Y7SOgB53J/xv08RwRAII='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DN/ijy2BbapXVDNm5BTfuykwOlABdkii8//Q/mVKugA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Flytbase Rebrand — Prabal Tiwari</title>
   <meta name="description" content="Flytbase Rebrand: Visual Identity, Art direction (2026). A project by Prabal Tiwari.">
@@ -72,8 +72,6 @@
     }
 
     :root {
-      color-scheme: light;
-
       /* Liquid glass */
       --glass-bg: rgba(255, 252, 244, 0.55);
       --glass-border: rgba(30, 30, 30, 0.1);
@@ -81,41 +79,10 @@
       --glass-shadow: 0 14px 36px -20px rgba(46, 20, 80, 0.4);
     }
 
-    /* ---- Night mode ---- */
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --color-bg: #131016;
-      --color-surface: #1d1922;
-      --color-border: rgba(255, 255, 255, 0.14);
-      --color-text: #f2ece2;
-      --color-text-strong: #ebe4f2;
-      --color-text-muted: #a69eb1;
-      --color-dot: rgba(255, 255, 255, 0.1);
-      --glass-bg: rgba(38, 32, 46, 0.5);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-highlight: rgba(255, 255, 255, 0.2);
-      --glass-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.7);
-    }
-
     *,
     *::before,
     *::after {
       box-sizing: border-box;
-    }
-
-    /* Crossfade colours when switching theme in browsers without view transitions */
-    html.theme-fading,
-    html.theme-fading *,
-    html.theme-fading *::before,
-    html.theme-fading *::after {
-      transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
-    }
-
-    /* Switching theme reveals the new one in a growing circle (see script) */
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none;
-      mix-blend-mode: normal;
     }
 
     html {
@@ -191,7 +158,7 @@
       box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -12px 24px -18px var(--glass-highlight), var(--glass-shadow);
       -webkit-backdrop-filter: blur(18px) saturate(1.8);
       backdrop-filter: blur(18px) saturate(1.8);
-      transition: box-shadow 0.5s ease, background-color 0.5s ease;
+      transition: box-shadow 0.5s ease;
     }
 
     /* Liquid sheen across the top of the glass */
@@ -237,49 +204,15 @@
       pointer-events: none;
     }
 
+    /* The cursor glow only makes sense with a mouse, and must not widen narrow pages */
+    @media (hover: none), (max-width: 768px) {
+      .header__glow {
+        display: none;
+      }
+    }
+
     .header--scrolled .header__bar {
       box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -12px 24px -18px var(--glass-highlight), 0 18px 40px -20px rgba(30, 10, 60, 0.45);
-    }
-
-    /* Theme switch */
-    .theme-toggle {
-      position: absolute;
-      top: 50%;
-      right: 31px;
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--color-text);
-      cursor: pointer;
-      translate: 0 -50%;
-      transition: background-color 0.3s ease;
-    }
-
-    .theme-toggle:hover {
-      background-color: color-mix(in srgb, var(--accent) 14%, transparent);
-    }
-
-    .theme-toggle svg {
-      grid-area: 1 / 1;
-      width: 22px;
-      height: 22px;
-      transition: opacity 0.4s ease, transform 0.7s var(--ease-out);
-    }
-
-    .theme-toggle__sun,
-    html[data-theme="dark"] .theme-toggle__moon {
-      opacity: 0;
-      transform: rotate(-90deg) scale(0.4);
-    }
-
-    html[data-theme="dark"] .theme-toggle__sun {
-      opacity: 1;
-      transform: none;
     }
 
     /* Back to top */
@@ -304,7 +237,7 @@
       opacity: 0;
       visibility: hidden;
       transform: translateY(16px) scale(0.8);
-      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.6s var(--ease-out);
     }
 
     .to-top.is-visible {
@@ -416,7 +349,6 @@
 
     .nav__link:focus-visible,
     .header__logo:focus-visible,
-    .theme-toggle:focus-visible,
     .to-top:focus-visible,
     .header__toggle:focus-visible,
     .footer a:focus-visible {
@@ -790,19 +722,8 @@
       pointer-events: none;
     }
 
-    html[data-theme="dark"] .smoke {
-      mix-blend-mode: screen;
-    }
-
     @media (hover: none), (prefers-reduced-motion: reduce) {
       .smoke {
-        display: none;
-      }
-    }
-
-    /* The cursor glow only makes sense with a mouse, and must not widen narrow pages */
-    @media (hover: none), (max-width: 768px) {
-      .header__glow {
         display: none;
       }
     }
@@ -1009,12 +930,6 @@
       overflow: hidden;
     }
 
-    html[data-theme="dark"] .brand__media--plate {
-      padding: 28px;
-      border-radius: var(--radius-card);
-      background-color: #faf6ec;
-    }
-
     .brand__image img {
       width: 100%;
       height: 100%;
@@ -1056,10 +971,6 @@
     .button--dark {
       --btn-fg: var(--color-text);
       --btn-hover-fg: var(--color-on-primary);
-    }
-
-    html[data-theme="dark"] .button--dark {
-      --btn-hover-fg: var(--color-bg);
     }
 
     .button::before {
@@ -1153,11 +1064,6 @@
       --next-gap: 127;
     }
 
-    html[data-theme="dark"] .page--project {
-      --logo-color: color-mix(in oklab, #0d3fc6 62%, white);
-      --title-color: color-mix(in oklab, #0d3fc6 62%, white);
-    }
-
     .project-hero__image {
       --hx: 0%;
       --hy: -21.58%;
@@ -1244,14 +1150,6 @@
         background: none;
         border: 0;
         cursor: pointer;
-        order: 2;
-      }
-
-      .theme-toggle {
-        position: static;
-        order: 1;
-        margin: 0 6px 0 auto;
-        translate: none;
       }
 
       .header__toggle-bar {
@@ -1285,8 +1183,6 @@
         background-color: var(--color-surface);
         border: 1px solid transparent;
         border-radius: 32px;
-        -webkit-backdrop-filter: blur(18px) saturate(1.8);
-        backdrop-filter: blur(18px) saturate(1.8);
         opacity: 0;
         visibility: hidden;
         transition: grid-template-rows var(--transition), opacity var(--transition), visibility var(--transition), border-color var(--transition);
@@ -1544,10 +1440,6 @@
           </ul>
         </div>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to night mode" aria-pressed="false">
-        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
-      </button>
       <span class="header__glow" aria-hidden="true"></span>
     </div>
   </header>
@@ -1571,7 +1463,7 @@
     </section>
     <section class="brand" aria-label="Brand mark">
       <p class="brand__text project-copy" data-reveal>The final mark represents multiple autonomous nodes connected through a central intelligence core, a drone implied rather than depicted. Its geometric precision scales cleanly across dark and light interfaces, which is critical for a brand living equally in product UI and enterprise pitch decks. Indivisible was selected as the sole typeface: a geometric sans-serif precise enough to match the mark without competing with it. A single-typeface system eliminates hierarchy noise, keeping every communication as focused and decisive as the product.</p>
-      <div class="brand__media brand__media--plate">
+      <div class="brand__media">
         <div class="brand__image" data-reveal="media"><img src="../assets/flytbase/logo.png" alt="Flytbase logomark and wordmark" loading="lazy"></div>
         <div class="brand__image" data-reveal="media"><img src="../assets/flytbase/type.png" alt="Indivisible typeface specimen for Flytbase" loading="lazy"></div>
       </div>
@@ -1626,12 +1518,6 @@
     (function () {
       var root = document.documentElement;
       root.classList.add('js');
-
-      /* ---- Night mode: saved choice, else the device setting ---- */
-      var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      var savedTheme = null;
-      try { savedTheme = localStorage.getItem('theme'); } catch (err) { /* storage unavailable */ }
-      root.setAttribute('data-theme', savedTheme || (darkQuery.matches ? 'dark' : 'light'));
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -1665,42 +1551,6 @@
 
       window.matchMedia('(min-width: 1025px)').addEventListener('change', function (e) {
         if (e.matches) setMenu(false);
-      });
-
-      /* ---- Theme switch ---- */
-      var themeToggle = header.querySelector('.theme-toggle');
-      function syncThemeButton() {
-        var dark = root.getAttribute('data-theme') === 'dark';
-        themeToggle.setAttribute('aria-pressed', String(dark));
-        themeToggle.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
-      }
-      function applyTheme(theme) {
-        root.setAttribute('data-theme', theme);
-        syncThemeButton();
-      }
-      syncThemeButton();
-      darkQuery.addEventListener('change', function (e) {
-        var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
-        if (!stored) applyTheme(e.matches ? 'dark' : 'light');
-      });
-      themeToggle.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('theme', next); } catch (err) { /* ignore */ }
-        if (reduceMotion) { applyTheme(next); return; }
-        if (document.startViewTransition) {
-          var r = themeToggle.getBoundingClientRect();
-          var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-          var radius = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
-          document.startViewTransition(function () { applyTheme(next); }).ready.then(function () {
-            root.animate({ clipPath: ['circle(0 at ' + cx + 'px ' + cy + 'px)', 'circle(' + radius + 'px at ' + cx + 'px ' + cy + 'px)'] },
-              { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' });
-          });
-        } else {
-          root.classList.add('theme-fading');
-          applyTheme(next);
-          setTimeout(function () { root.classList.remove('theme-fading'); }, 600);
-        }
       });
 
       /* ---- Glass header: rim light follows the cursor ---- */
@@ -2054,7 +1904,7 @@
             p.r += 0.7;
             p.life -= p.decay;
             if (p.life <= 0) { puffs.splice(i, 1); continue; }
-            sctx.globalAlpha = p.life * p.life * 0.26;
+            sctx.globalAlpha = p.life * p.life * 0.26 * p.strength;
             sctx.drawImage(p.sprite, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
           }
           /* shift the grain every frame so it shimmers like film */
@@ -2074,7 +1924,12 @@
           var x = e.clientX * SCALE, y = e.clientY * SCALE;
           if (px === null) { px = x; py = y; return; }
           var dx = x - px, dy = y - py;
-          var steps = Math.min(5, Math.ceil(Math.hypot(dx, dy) / 6));
+          /* fade the trail out as the cursor nears the header, so the glass stays clear */
+          var hb = headerBar.getBoundingClientRect();
+          var gapX = Math.max(hb.left - e.clientX, 0, e.clientX - hb.right);
+          var gapY = Math.max(hb.top - e.clientY, 0, e.clientY - hb.bottom);
+          var strength = 0.15 + 0.85 * clamp(Math.hypot(gapX, gapY) / 140, 0, 1);
+          var steps = Math.max(1, Math.round(Math.min(5, Math.ceil(Math.hypot(dx, dy) / 6)) * strength));
           for (var k = 1; k <= steps; k++) {
             var f = k / steps;
             puffs.push({
@@ -2085,6 +1940,7 @@
               r: 16 + Math.random() * 18,
               life: 1,
               decay: 0.006 + Math.random() * 0.006,
+              strength: strength,
               seed: Math.random() * 6.28,
               sprite: sprites[(Math.random() * sprites.length) | 0]
             });
