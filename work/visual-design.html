@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-//bpnRKiQguKiefFwRckNRfyP6sT0MiuKV5kN6jVm30='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qxgXJkLtP8U2+L20LViby49Y7SOgB53J/xv08RwRAII='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Visual Design — Prabal Tiwari</title>
   <meta name="description" content="Visual Design: Social Media, Performance Marketing, Thumbnails (2020-2026). A project by Prabal Tiwari.">
@@ -71,10 +71,51 @@
       --transition: 0.35s ease;
     }
 
+    :root {
+      color-scheme: light;
+
+      /* Liquid glass */
+      --glass-bg: rgba(255, 252, 244, 0.55);
+      --glass-border: rgba(30, 30, 30, 0.1);
+      --glass-highlight: rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 14px 36px -20px rgba(46, 20, 80, 0.4);
+    }
+
+    /* ---- Night mode ---- */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --color-bg: #131016;
+      --color-surface: #1d1922;
+      --color-border: rgba(255, 255, 255, 0.14);
+      --color-text: #f2ece2;
+      --color-text-strong: #ebe4f2;
+      --color-text-muted: #a69eb1;
+      --color-dot: rgba(255, 255, 255, 0.1);
+      --glass-bg: rgba(38, 32, 46, 0.5);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.2);
+      --glass-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.7);
+    }
+
     *,
     *::before,
     *::after {
       box-sizing: border-box;
+    }
+
+    /* Crossfade colours when switching theme in browsers without view transitions */
+    html.theme-fading,
+    html.theme-fading *,
+    html.theme-fading *::before,
+    html.theme-fading *::after {
+      transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
+    }
+
+    /* Switching theme reveals the new one in a growing circle (see script) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
 
     html {
@@ -144,17 +185,161 @@
       justify-content: space-between;
       height: var(--header-height);
       padding: 0 var(--space-header-x);
-      background-color: var(--color-surface);
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-header);
+      background: var(--glass-bg);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -12px 24px -18px var(--glass-highlight), var(--glass-shadow);
+      -webkit-backdrop-filter: blur(18px) saturate(1.8);
+      backdrop-filter: blur(18px) saturate(1.8);
       transition: box-shadow 0.5s ease, background-color 0.5s ease;
     }
 
+    /* Liquid sheen across the top of the glass */
+    .header__bar::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      z-index: -1;
+      border-radius: inherit;
+      background:
+        radial-gradient(120% 140% at var(--rim-x, 50%) -40%, var(--glass-highlight), transparent 55%),
+        linear-gradient(180deg, var(--glass-highlight), transparent 50%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Rim light that slides around the edge towards the cursor */
+    .header__bar::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(240px circle at var(--rim-x, 50%) var(--rim-y, 50%), #ffffff, color-mix(in srgb, var(--accent) 85%, transparent) 30%, transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      opacity: var(--rim, 0);
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    /* Soft glow behind the glass where the cursor is */
+    .header__glow {
+      position: absolute;
+      inset: -18px;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(180px circle at calc(var(--rim-x, 50%) + 18px) calc(var(--rim-y, 50%) + 18px), color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%);
+      filter: blur(14px);
+      opacity: var(--rim, 0);
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
     .header--scrolled .header__bar {
-      background-color: rgba(255, 252, 244, 0.86);
-      box-shadow: 0 18px 40px -24px rgba(30, 30, 30, 0.35);
-      -webkit-backdrop-filter: blur(14px) saturate(1.4);
-      backdrop-filter: blur(14px) saturate(1.4);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -12px 24px -18px var(--glass-highlight), 0 18px 40px -20px rgba(30, 10, 60, 0.45);
+    }
+
+    /* Theme switch */
+    .theme-toggle {
+      position: absolute;
+      top: 50%;
+      right: 31px;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--color-text);
+      cursor: pointer;
+      translate: 0 -50%;
+      transition: background-color 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    .theme-toggle svg {
+      grid-area: 1 / 1;
+      width: 22px;
+      height: 22px;
+      transition: opacity 0.4s ease, transform 0.7s var(--ease-out);
+    }
+
+    .theme-toggle__sun,
+    html[data-theme="dark"] .theme-toggle__moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.4);
+    }
+
+    html[data-theme="dark"] .theme-toggle__sun {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Back to top */
+    .to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 55;
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      background: var(--glass-bg);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      -webkit-backdrop-filter: blur(16px) saturate(1.8);
+      backdrop-filter: blur(16px) saturate(1.8);
+      color: var(--color-text);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(0.8);
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+    }
+
+    .to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .to-top__arrow {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .to-top:hover .to-top__arrow {
+      transform: translateY(-4px);
+    }
+
+    /* Ring fills as you scroll down the page */
+    .to-top__ring {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .to-top__ring circle {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: calc(1 - var(--progress, 0));
     }
 
     .header__logo {
@@ -231,6 +416,8 @@
 
     .nav__link:focus-visible,
     .header__logo:focus-visible,
+    .theme-toggle:focus-visible,
+    .to-top:focus-visible,
     .header__toggle:focus-visible,
     .footer a:focus-visible {
       outline: 2px solid var(--accent);
@@ -603,8 +790,19 @@
       pointer-events: none;
     }
 
+    html[data-theme="dark"] .smoke {
+      mix-blend-mode: screen;
+    }
+
     @media (hover: none), (prefers-reduced-motion: reduce) {
       .smoke {
+        display: none;
+      }
+    }
+
+    /* The cursor glow only makes sense with a mouse, and must not widen narrow pages */
+    @media (hover: none), (max-width: 768px) {
+      .header__glow {
         display: none;
       }
     }
@@ -740,15 +938,16 @@
 
     /* ========== Visual Design ========== */
     .page--project {
-      --logo-color: #1e1e1e;
+      --logo-color: var(--color-text);
       --accent: #9239f2;
-      --title-color: #1e1e1e;
+      --title-color: var(--color-text);
       --meta-gap: 114px;
       --desc-gap: 50;
       --page-end: 150;
       --footer-top: 0px;
       --next-gap: 0;
     }
+
 
     .project-hero__image {
       --hx: -5.8333%;
@@ -822,6 +1021,14 @@
         background: none;
         border: 0;
         cursor: pointer;
+        order: 2;
+      }
+
+      .theme-toggle {
+        position: static;
+        order: 1;
+        margin: 0 6px 0 auto;
+        translate: none;
       }
 
       .header__toggle-bar {
@@ -855,6 +1062,8 @@
         background-color: var(--color-surface);
         border: 1px solid transparent;
         border-radius: 32px;
+        -webkit-backdrop-filter: blur(18px) saturate(1.8);
+        backdrop-filter: blur(18px) saturate(1.8);
         opacity: 0;
         visibility: hidden;
         transition: grid-template-rows var(--transition), opacity var(--transition), visibility var(--transition), border-color var(--transition);
@@ -927,6 +1136,13 @@
 
       .header__bar {
         height: 64px;
+      }
+
+      .to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 48px;
+        height: 48px;
       }
 
       .footer {
@@ -1038,6 +1254,10 @@
 <body class="page--project">
   <div class="curtain" aria-hidden="true"><span class="curtain__logo">prbl</span></div>
   <div class="progress" aria-hidden="true"></div>
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg class="to-top__ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" pathLength="1"/></svg>
+    <svg class="to-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+  </button>
   <header class="header" id="home">
     <div class="header__bar">
       <a class="header__logo" href="../index.html" data-accent="#9239f2" aria-label="prbl — home">prbl</a>
@@ -1057,6 +1277,11 @@
           </ul>
         </div>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to night mode" aria-pressed="false">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+      </button>
+      <span class="header__glow" aria-hidden="true"></span>
     </div>
   </header>
 
@@ -1122,6 +1347,12 @@
     (function () {
       var root = document.documentElement;
       root.classList.add('js');
+
+      /* ---- Night mode: saved choice, else the device setting ---- */
+      var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch (err) { /* storage unavailable */ }
+      root.setAttribute('data-theme', savedTheme || (darkQuery.matches ? 'dark' : 'light'));
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -1156,6 +1387,62 @@
       window.matchMedia('(min-width: 1025px)').addEventListener('change', function (e) {
         if (e.matches) setMenu(false);
       });
+
+      /* ---- Theme switch ---- */
+      var themeToggle = header.querySelector('.theme-toggle');
+      function syncThemeButton() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
+      }
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        syncThemeButton();
+      }
+      syncThemeButton();
+      darkQuery.addEventListener('change', function (e) {
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
+        if (!stored) applyTheme(e.matches ? 'dark' : 'light');
+      });
+      themeToggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', next); } catch (err) { /* ignore */ }
+        if (reduceMotion) { applyTheme(next); return; }
+        if (document.startViewTransition) {
+          var r = themeToggle.getBoundingClientRect();
+          var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          var radius = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+          document.startViewTransition(function () { applyTheme(next); }).ready.then(function () {
+            root.animate({ clipPath: ['circle(0 at ' + cx + 'px ' + cy + 'px)', 'circle(' + radius + 'px at ' + cx + 'px ' + cy + 'px)'] },
+              { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' });
+          });
+        } else {
+          root.classList.add('theme-fading');
+          applyTheme(next);
+          setTimeout(function () { root.classList.remove('theme-fading'); }, 600);
+        }
+      });
+
+      /* ---- Glass header: rim light follows the cursor ---- */
+      var headerBar = header.querySelector('.header__bar');
+      if (finePointer && !reduceMotion) {
+        var rimFrame = null, rimEvent = null;
+        var paintRim = function () {
+          rimFrame = null;
+          var r = headerBar.getBoundingClientRect();
+          var x = rimEvent.clientX - r.left, y = rimEvent.clientY - r.top;
+          var dx = Math.max(-x, 0, x - r.width), dy = Math.max(-y, 0, y - r.height);
+          headerBar.style.setProperty('--rim-x', x.toFixed(0) + 'px');
+          headerBar.style.setProperty('--rim-y', y.toFixed(0) + 'px');
+          headerBar.style.setProperty('--rim', clamp(1 - Math.hypot(dx, dy) / 200, 0, 1).toFixed(3));
+        };
+        window.addEventListener('pointermove', function (e) {
+          rimEvent = e;
+          if (!rimFrame) rimFrame = requestAnimationFrame(paintRim);
+        });
+        document.documentElement.addEventListener('pointerleave', function () { headerBar.style.setProperty('--rim', '0'); });
+      }
 
       /* ---- Sliding nav highlight ---- */
       var indicator = header.querySelector('.nav__indicator');
@@ -1556,6 +1843,12 @@
 
       /* ---- Scroll-linked effects: header, colour blend, parallax ---- */
       var statement = document.querySelector('.statement');
+      var toTop = document.querySelector('.to-top');
+      toTop.addEventListener('click', function () {
+        scrollToY(0);
+        var logo = header.querySelector('.header__logo');
+        setTimeout(function () { logo.focus({ preventScroll: true }); }, reduceMotion ? 0 : 900);
+      });
       var projectHero = document.querySelector('.project-hero');
       var parallaxEls = reduceMotion ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
       var lastY = window.scrollY;
@@ -1575,6 +1868,7 @@
         var vh = window.innerHeight;
 
         header.classList.toggle('header--scrolled', y > 24);
+        toTop.classList.toggle('is-visible', y > vh * 0.8);
         if (!header.classList.contains('header--open')) {
           if (y > lastY + 4 && y > 240) header.classList.add('header--hidden');
           else if (y < lastY - 4 || y <= 240) header.classList.remove('header--hidden');
