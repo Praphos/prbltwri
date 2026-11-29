@@ -1,0 +1,2 @@
+# Keep HTML byte-identical across platforms: the security policy pins the inline script by hash
+*.html text eol=lf
