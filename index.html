@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-gbxNNsFvN8CGTDko8aQgQ9uc+RGwlZ5P0RAYFlkVtp4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4G9oWQ75WWsK7xGMOSyAvQzuGAJ/JLFSJuCCIU1uw0Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Prabal Tiwari — Graphic Designer</title>
   <meta name="description" content="Prabal Tiwari — graphic designer and aspiring art director. Selected work and contact.">
@@ -18,14 +18,11 @@
       --color-surface: #fffcf4;
       --color-border: #cfcfcf;
       --color-text: #1e1e1e;
-      --color-text-strong: #161616;
-      --color-text-muted: #575757;
       --color-primary: #9239f2;
       --color-primary-footer: #9239f1;
       --color-on-primary: #faf6ec;
       --color-white: #ffffff;
       --color-dot: rgba(210, 214, 219, 0.5);
-      --color-dot-on-primary: rgba(255, 255, 255, 0.38);
 
       /* Page theming (overridden per page) */
       --logo-color: var(--color-text);
@@ -37,32 +34,19 @@
       --font-logo: "Knewave", cursive;
 
       /* Font sizes */
-      --fs-display: 82px;
-      --fs-title: 72px;
-      --fs-statement: 64px;
       --fs-footer-title: 48px;
       --fs-footer-contact: 36px;
       --fs-logo: 32px;
-      --fs-button: 27.461px;
       --fs-body: 20px;
       --fs-small: 16px;
 
       /* Line heights */
-      --lh-display: 94px;
-      --lh-statement: 80px;
       --lh-footer: 46px;
-      --lh-button: 34.326px;
-      --lh-caption: 24px;
-      --lh-copy: 1.3;
 
       /* Letter spacing (-3%) */
-      --ls-display: -2.46px;
-      --ls-title: -2.16px;
-      --ls-statement: -1.92px;
       --ls-footer-title: -1.44px;
       --ls-footer-contact: -1.08px;
       --ls-logo: -0.96px;
-      --ls-button: -0.8238px;
       --ls-body: -0.6px;
       --ls-small: -0.48px;
 
@@ -71,7 +55,6 @@
       --space-header-top: 50px;
       --space-header-x: 102px;
       --space-nav-gap: 25px;
-      --space-page-x: 24px;
 
       /* Sizes */
       --container: 1200px;
@@ -81,7 +64,6 @@
       /* Radii */
       --radius-header: 66px;
       --radius-card: 40px;
-      --radius-button: 36.472px;
       --radius-footer: 40px;
 
       /* Motion */
@@ -252,86 +234,9 @@
     .nav__link:focus-visible,
     .header__logo:focus-visible,
     .header__toggle:focus-visible,
-    .button:focus-visible,
-    .work-card__link:focus-visible,
     .footer a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 4px;
-    }
-
-    /* ========== Button ========== */
-    .button {
-      --btn-fg: var(--color-on-primary);
-      --btn-hover-fg: var(--color-primary);
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 242px;
-      height: 72.943px;
-      border: 1.287px solid var(--btn-fg);
-      border-radius: var(--radius-button);
-      font-family: var(--font-display);
-      font-size: var(--fs-button);
-      font-weight: 500;
-      line-height: var(--lh-button);
-      letter-spacing: var(--ls-button);
-      text-transform: uppercase;
-      color: var(--btn-fg);
-      transition: color 0.45s var(--ease-out), translate 0.6s var(--ease-out);
-    }
-
-    .button--dark {
-      --btn-fg: var(--color-text);
-      --btn-hover-fg: var(--color-on-primary);
-    }
-
-    .button::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      left: var(--bx, 50%);
-      top: var(--by, 50%);
-      width: 260%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background-color: var(--btn-fg);
-      transform: translate(-50%, -50%) scale(0);
-      transition: transform 0.65s var(--ease-out);
-    }
-
-    .button:hover {
-      color: var(--btn-hover-fg);
-    }
-
-    .button:hover::before {
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .button__label {
-      display: block;
-      overflow: hidden;
-      height: var(--lh-button);
-    }
-
-    .button__label-inner {
-      position: relative;
-      display: block;
-      transition: transform 0.55s var(--ease-out);
-    }
-
-    .button__label-inner::after {
-      content: attr(data-text);
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-    }
-
-    .button:hover .button__label-inner {
-      transform: translateY(-100%);
     }
 
     /* ========== Footer ========== */
@@ -703,7 +608,128 @@
       pointer-events: none;
     }
 
+    :root {
+      --fs-button: 27.461px;
+      --lh-button: 34.326px;
+      --ls-button: -0.8238px;
+      --radius-button: 36.472px;
+    }
+
+    /* ========== Button ========== */
+    .button {
+      --btn-fg: var(--color-on-primary);
+      --btn-hover-fg: var(--color-primary);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 242px;
+      height: 72.943px;
+      border: 1.287px solid var(--btn-fg);
+      border-radius: var(--radius-button);
+      font-family: var(--font-display);
+      font-size: var(--fs-button);
+      font-weight: 500;
+      line-height: var(--lh-button);
+      letter-spacing: var(--ls-button);
+      text-transform: uppercase;
+      color: var(--btn-fg);
+      transition: color 0.45s var(--ease-out), translate 0.6s var(--ease-out);
+    }
+
+    .button--dark {
+      --btn-fg: var(--color-text);
+      --btn-hover-fg: var(--color-on-primary);
+    }
+
+    .button::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: var(--bx, 50%);
+      top: var(--by, 50%);
+      width: 260%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: var(--btn-fg);
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .button:hover {
+      color: var(--btn-hover-fg);
+    }
+
+    .button:hover::before {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .button__label {
+      display: block;
+      overflow: hidden;
+      height: var(--lh-button);
+    }
+
+    .button__label-inner {
+      position: relative;
+      display: block;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .button__label-inner::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+    }
+
+    .button:hover .button__label-inner {
+      transform: translateY(-100%);
+    }
+
+    .button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .button {
+        width: 182px;
+        height: 55px;
+        font-size: 20.6px;
+        --lh-button: 25.7px;
+        letter-spacing: -0.62px;
+        border-radius: 27.5px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .button {
+        width: 150px;
+        height: 45px;
+        font-size: 17px;
+        --lh-button: 21px;
+        letter-spacing: -0.51px;
+        border-radius: 22.5px;
+      }
+    }
+
     /* ========== Home ========== */
+    :root {
+      --color-text-muted: #575757;
+      --color-dot-on-primary: rgba(255, 255, 255, 0.38);
+      --fs-display: 82px;
+      --fs-statement: 64px;
+      --lh-display: 94px;
+      --lh-statement: 80px;
+      --lh-caption: 24px;
+      --ls-display: -2.46px;
+      --ls-statement: -1.92px;
+    }
+
     .page--home {
       background-color: transparent;
     }
@@ -981,13 +1007,17 @@
       filter: saturate(1.15);
     }
 
+    .work-card__link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
 
     .work-card__image--flytbase {
       object-position: 50% 64.8%;
     }
 
     .work-card__caption {
-      margin-top: calc(13px * var(--gs) + 0px);
+      margin-top: calc(13px * var(--gs));
       padding-left: 1px;
       font-family: var(--font-body);
       font-size: var(--fs-body);
@@ -1017,6 +1047,15 @@
     }
 
     @media (max-width: 1024px) {
+      :root {
+        --fs-display: 64px;
+        --lh-display: 73px;
+        --ls-display: -1.92px;
+        --fs-statement: 48px;
+        --lh-statement: 60px;
+        --ls-statement: -1.44px;
+      }
+
       .hero__media {
         width: min(843.606px, calc(100% - 48px));
         margin-bottom: calc(min(843.606px, calc(100vw - 48px)) * -0.1442);
@@ -1033,6 +1072,16 @@
     }
 
     @media (max-width: 768px) {
+      :root {
+        --fs-display: 40px;
+        --lh-display: 46px;
+        --ls-display: -1.2px;
+        --fs-statement: 32px;
+        --lh-statement: 40px;
+        --ls-statement: -0.96px;
+        --lh-caption: 20px;
+      }
+
       .hero__title {
         padding: 0 16px;
       }
@@ -1075,14 +1124,6 @@
     @media (max-width: 1024px) {
       :root {
         --gs: 0.75;
-        --fs-display: 64px;
-        --lh-display: 73px;
-        --ls-display: -1.92px;
-        --fs-title: 56px;
-        --ls-title: -1.68px;
-        --fs-statement: 48px;
-        --lh-statement: 60px;
-        --ls-statement: -1.44px;
         --space-header-x: 40px;
         --radius-card: 30px;
       }
@@ -1171,15 +1212,6 @@
         text-align: left;
       }
 
-      .button {
-        width: 182px;
-        height: 55px;
-        font-size: 20.6px;
-        --lh-button: 25.7px;
-        letter-spacing: -0.62px;
-        border-radius: 27.5px;
-      }
-
       .footer {
         min-height: 0;
         padding: 45px 40px 34px;
@@ -1202,21 +1234,11 @@
     @media (max-width: 768px) {
       :root {
         --gs: 0.5;
-        --fs-display: 40px;
-        --lh-display: 46px;
-        --ls-display: -1.2px;
-        --fs-title: 40px;
-        --ls-title: -1.2px;
-        --fs-statement: 32px;
-        --lh-statement: 40px;
-        --ls-statement: -0.96px;
         --fs-body: 16px;
-        --lh-caption: 20px;
         --ls-body: -0.48px;
         --fs-logo: 28px;
         --space-header-top: 24px;
         --space-header-x: 24px;
-        --space-page-x: 16px;
         --radius-card: 24px;
         --radius-footer: 28px;
       }
@@ -1227,15 +1249,6 @@
 
       .header__bar {
         height: 64px;
-      }
-
-      .button {
-        width: 150px;
-        height: 45px;
-        font-size: 17px;
-        --lh-button: 21px;
-        letter-spacing: -0.51px;
-        border-radius: 22.5px;
       }
 
       .footer {
@@ -1352,7 +1365,7 @@
         <li class="work-card" data-reveal>
           <a class="work-card__link" href="work/flytbase.html" data-cursor="View" data-tilt="7" data-accent="#0d3fc6">
             <div class="work-card__media">
-              <img class="work-card__image work-card__image--flytbase" src="assets/flytbase.png" alt="Flytbase rebrand: grey drone photographed from below against a bright blue background" loading="lazy">
+              <img class="work-card__image work-card__image--flytbase" src="assets/flytbase/hero.jpg" alt="Flytbase rebrand: grey drone photographed from below against a bright blue background" loading="lazy">
             </div>
             <p class="work-card__caption"><span class="work-card__title">Flytbase Rebrand</span> <span class="work-card__year">2026</span></p>
           </a>
@@ -1360,7 +1373,7 @@
         <li class="work-card" data-reveal>
           <a class="work-card__link" href="work/sade-paanch.html" data-cursor="View" data-tilt="7" data-accent="#e96558">
             <div class="work-card__media">
-              <img class="work-card__image" src="assets/sade-paanch.png" alt="Sade Paanch app icon: coral rounded square with a hand holding a playing card and a notification badge" loading="lazy">
+              <img class="work-card__image" src="assets/sade-paanch/hero.jpg" alt="Sade Paanch app icon: coral rounded square with a hand holding a playing card and a notification badge" loading="lazy">
             </div>
             <p class="work-card__caption"><span class="work-card__title">Sade Paanch</span> <span class="work-card__year">2026</span></p>
           </a>
@@ -1376,7 +1389,7 @@
         <li class="work-card" data-reveal>
           <a class="work-card__link" href="work/cocco-cabanna.html" data-cursor="View" data-tilt="7" data-accent="#6e473d">
             <div class="work-card__media">
-              <img class="work-card__image" src="assets/cocco-cabanna.png" alt="Cocco Cabanna brandbook cover with logo over a sunset seascape and palm tree" loading="lazy">
+              <img class="work-card__image" src="assets/cocco-cabanna/hero.jpg" alt="Cocco Cabanna brandbook cover with logo over a sunset seascape and palm tree" loading="lazy">
             </div>
             <p class="work-card__caption"><span class="work-card__title">Cocco Cabanna</span> <span class="work-card__year">2025</span></p>
           </a>
@@ -1422,7 +1435,7 @@
     </div>
   </footer>
 
-  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__preview"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><div class="cursor__bubble">View</div></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__preview"><img alt=""></div><div class="cursor__bubble">View</div></div>
   <script>
     (function () {
       var root = document.documentElement;
@@ -1570,56 +1583,50 @@
         if (e.persisted && curtain) curtain.classList.remove('curtain--in');
       });
 
-      /* ---- Split headings into letters ---- */
+      /* ---- Wrap each word of an element's text, keeping inner tags ---- */
+      function wrapWords(el, makeWord) {
+        Array.prototype.slice.call(el.childNodes).forEach(function (child) {
+          if (child.nodeType === 1) { wrapWords(child, makeWord); return; }
+          if (child.nodeType !== 3 || !child.textContent.trim()) return;
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            frag.appendChild(/^\s+$/.test(part) ? document.createTextNode(' ') : makeWord(part));
+          });
+          child.replaceWith(frag);
+        });
+      }
+
+      /* Headings that build in letter by letter */
       document.querySelectorAll('[data-split]').forEach(function (el) {
         var n = 0;
         el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-        (function walk(node) {
-          Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-            if (child.nodeType === 1) { walk(child); return; }
-            if (child.nodeType !== 3 || !child.textContent.trim()) return;
-            var frag = document.createDocumentFragment();
-            child.textContent.split(/(\s+)/).forEach(function (part) {
-              if (!part) return;
-              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-              var word = document.createElement('span');
-              word.className = 'split-word';
-              word.setAttribute('aria-hidden', 'true');
-              Array.from(part).forEach(function (ch) {
-                var c = document.createElement('span');
-                c.className = 'split-char';
-                c.textContent = ch;
-                c.style.setProperty('--i', n++);
-                word.appendChild(c);
-              });
-              frag.appendChild(word);
-            });
-            child.replaceWith(frag);
+        wrapWords(el, function (part) {
+          var word = document.createElement('span');
+          word.className = 'split-word';
+          word.setAttribute('aria-hidden', 'true');
+          Array.from(part).forEach(function (ch) {
+            var c = document.createElement('span');
+            c.className = 'split-char';
+            c.textContent = ch;
+            c.style.setProperty('--i', n++);
+            word.appendChild(c);
           });
-        })(el);
+          return word;
+        });
       });
 
-      /* ---- Statement: words light up as you scroll ---- */
+      /* Statement words that light up as you scroll */
       var statementText = document.querySelector('.statement__text');
       var statementWords = [];
       if (statementText) {
-        (function walk(node) {
-          Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-            if (child.nodeType === 1) { walk(child); return; }
-            if (child.nodeType !== 3 || !child.textContent.trim()) return;
-            var frag = document.createDocumentFragment();
-            child.textContent.split(/(\s+)/).forEach(function (part) {
-              if (!part) return;
-              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-              var w = document.createElement('span');
-              w.className = 'hl-word';
-              w.textContent = part;
-              frag.appendChild(w);
-              statementWords.push(w);
-            });
-            child.replaceWith(frag);
-          });
-        })(statementText);
+        wrapWords(statementText, function (part) {
+          var w = document.createElement('span');
+          w.className = 'hl-word';
+          w.textContent = part;
+          statementWords.push(w);
+          return w;
+        });
       }
 
       /* ---- Reveal on scroll ---- */
